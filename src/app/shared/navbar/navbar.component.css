@@ -1,0 +1,53 @@
+.navbar-coursera {
+  background-color: #000000; /* ✅ Changed to black */
+  color: #ffffff;            /* ✅ Changed to white */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff; /* ✅ Changed to white */
+  text-decoration: none;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link-coursera {
+  color: #ffffff; /* ✅ Changed to white */
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-link-coursera:hover {
+  color: #0056D2; /* ✅ Changed to blue on hover */
+}
+
+.nav-link-coursera-primary {
+  background-color: #0056D2;
+  color: #ffffff;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.nav-link-coursera-primary:hover {
+  background-color: #0040A5;
+}
+
+.user-info {
+  margin-right: 1rem;
+  font-weight: 600;
+}

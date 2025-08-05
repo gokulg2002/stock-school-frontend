@@ -1,0 +1,16 @@
+<nav class="navbar-coursera">
+  <div class="navbar-brand">
+    <a routerLink="/">StockSchool</a>
+  </div>
+  <div class="navbar-links">
+    <ng-container *ngIf="isLoggedIn; else guestLinks">
+      <span class="user-info">Welcome, {{ user?.username }}</span>
+      <a routerLink="/{{ user?.role.toLowerCase() }}" class="nav-link-coursera">Dashboard</a>
+      <a (click)="logout()" class="nav-link-coursera-primary">Logout</a>
+    </ng-container>
+    <ng-template #guestLinks>
+      <a (click)="openLoginDialog()" class="nav-link-coursera">Login</a> 
+      <a routerLink="/register" class="nav-link-coursera-primary">Join for Free</a>
+    </ng-template>
+  </div>
+</nav>

@@ -1,0 +1,16 @@
+/* src/app/auth/login-modal/login-modal.component.css */
+.login-modal-container {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+mat-card-title {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+mat-dialog-content {
+  padding-top: 1rem;
+}

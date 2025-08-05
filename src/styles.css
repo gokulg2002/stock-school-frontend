@@ -1,1 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
+html, body {
+  height: 100%;       /* ✅ Make html and body fill the entire viewport */
+  margin: 0;          /* ✅ Remove default browser margins */
+  overflow: hidden;   /* ✅ Disable scrolling to prevent white space */
+}
+
+/* Make sure the font is still included */
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap');
+
+body {
+  font-family: 'Source Sans Pro', sans-serif;
+  background-color: #F8F9FA;
+}
