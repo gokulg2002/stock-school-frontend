@@ -1,10 +1,13 @@
 // src/app/shared/shared.module.ts
-
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NavbarComponent } from './navbar/navbar.component';
+
 import { RouterModule } from '@angular/router';
-import { MatDialogModule } from '@angular/material/dialog'; // ✅ Import MatDialogModule
+
+import { NavbarComponent } from './navbar/navbar.component';
+
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
 
 @NgModule({
   declarations: [
@@ -13,11 +16,13 @@ import { MatDialogModule } from '@angular/material/dialog'; // ✅ Import MatDia
   imports: [
     CommonModule,
     RouterModule,
-    MatDialogModule // ✅ Add to imports
+    MatDialogModule,
+    MatButtonModule
   ],
   exports: [
     NavbarComponent,
-    MatDialogModule // ✅ Add to exports
+    MatDialogModule,
+    MatButtonModule
   ]
 })
 export class SharedModule { }

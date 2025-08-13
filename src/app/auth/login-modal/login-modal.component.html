@@ -3,31 +3,27 @@
     <mat-card-title>Login to Your Account</mat-card-title>
   </mat-card-header>
 
-  <mat-dialog-content class="mat-typography">
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-      <p>
-        <mat-form-field appearance="outline">
-          <mat-label>Email</mat-label>
-          <input matInput formControlName="email" type="email" required>
-          <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Email is required</mat-error>
-          <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Please enter a valid email address</mat-error>
-        </mat-form-field>
-      </p>
-      <p>
-        <mat-form-field appearance="outline">
-          <mat-label>Password</mat-label>
-          <input matInput formControlName="password" type="password" required>
-          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Password is required</mat-error>
-        </mat-form-field>
-      </p>
-      <div *ngIf="errorMessage" class="alert-error">
-        {{ errorMessage }}
-      </div>
+  <mat-dialog-content>
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" required />
+        <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Email is required</mat-error>
+        <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Enter a valid email</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" type="password" required />
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Password is required</mat-error>
+      </mat-form-field>
+
+      <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
     </form>
   </mat-dialog-content>
 
   <mat-dialog-actions align="end">
     <button mat-button (click)="onCancel()">Cancel</button>
-    <button mat-raised-button color="primary" [mat-dialog-close]="true" [disabled]="loginForm.invalid" (click)="onSubmit()">Login</button>
+    <button mat-raised-button color="primary" [disabled]="loginForm.invalid" (click)="onLogin()">Login</button>
   </mat-dialog-actions>
 </div>

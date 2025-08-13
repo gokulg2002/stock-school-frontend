@@ -1,24 +1,29 @@
+// src/app/services/auth.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject } from 'rxjs'; // ✅ Add BehaviorSubject
+import { BehaviorSubject, Observable } from 'rxjs';
+
+interface LoginResponse {
+  token: string;
+  user: any;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   private apiUrl = 'http://localhost:8080/api/auth';
-  private isLoggedInSubject = new BehaviorSubject<boolean>(this.hasToken()); // ✅ New subject
+  private isLoggedInSubject = new BehaviorSubject<boolean>(this.hasToken());
+  public isLoggedIn$ = this.isLoggedInSubject.asObservable();
 
-  public isLoggedIn$ = this.isLoggedInSubject.asObservable(); // ✅ Observable to subscribe to
-
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   private hasToken(): boolean {
     return !!this.getToken();
   }
 
-  login(credentials: any): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/login`, credentials);
+  login(credentials: any): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, credentials);
   }
 
   register(userData: any): Observable<any> {
@@ -27,7 +32,7 @@ export class AuthService {
 
   saveToken(token: string): void {
     localStorage.setItem('authToken', token);
-    this.isLoggedInSubject.next(true); // ✅ Update state
+    this.isLoggedInSubject.next(true);
   }
 
   getToken(): string | null {
@@ -50,6 +55,15 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('authToken');
     localStorage.removeItem('currentUser');
-    this.isLoggedInSubject.next(false); // ✅ Update state
+    this.isLoggedInSubject.next(false);
+  }
+
+  setLoginData(response: LoginResponse): void {
+    if (response.token) {
+      this.saveToken(response.token);
+    }
+    if (response.user) {
+      this.saveUser(response.user);
+    }
   }
 }

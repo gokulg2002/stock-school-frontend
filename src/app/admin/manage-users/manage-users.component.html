@@ -1,1 +1,42 @@
-<p>manage-users works!</p>
+<div class="search-container">
+  <input placeholder="Search by ID" [(ngModel)]="searchId" type="number" />
+  <button (click)="searchUser()">Search</button>
+  <button (click)="openAddUser()">Add User</button>
+  <button [disabled]="!selectedUser" (click)="openUpdateUser()">Update Selected</button>
+</div>
+
+<div class="table-container">
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>Select</th>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users" 
+          (click)="selectUser(user)" 
+          [class.selected]="selectedUser?.id === user.id">
+        <td><input type="radio" [checked]="selectedUser?.id === user.id" /></td>
+        <td>{{ user.id }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+          <button *ngIf="user.id !== undefined"
+                  (click)="deleteUser(user.id); $event.stopPropagation();">
+            Delete
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="users.length === 0">
+        <td colspan="6" style="text-align:center">No users found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

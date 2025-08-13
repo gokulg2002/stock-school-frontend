@@ -1,47 +1,46 @@
 // src/app/auth/login-modal/login-modal.component.ts
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { AuthService } from '../../services/auth.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
-import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login-modal',
   templateUrl: './login-modal.component.html',
   styleUrls: ['./login-modal.component.css']
 })
-export class LoginModalComponent implements OnInit {
-  loginForm!: FormGroup;
-  errorMessage: string = '';
+export class LoginModalComponent {
+  loginForm: FormGroup;
+  errorMessage = '';
 
   constructor(
-    private fb: FormBuilder,
     private authService: AuthService,
-    public dialogRef: MatDialogRef<LoginModalComponent>
-  ) { }
-
-  ngOnInit(): void {
+    private fb: FormBuilder,
+    private dialogRef: MatDialogRef<LoginModalComponent>
+  ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required]]
+      password: ['', Validators.required]
     });
   }
 
-  onSubmit(): void {
-    if (this.loginForm.valid) {
-      this.authService.login(this.loginForm.value).subscribe({
-        next: (response) => {
-          console.log('Login successful', response);
-          this.dialogRef.close(true); // ✅ Close modal on success
-        },
-        error: (error) => {
-          this.errorMessage = 'Login failed. Please check your credentials.';
-          console.error('Login error', error);
-        }
-      });
-    }
+  onLogin(): void {
+    if (this.loginForm.invalid) return;
+
+    this.errorMessage = '';
+    const loginData = this.loginForm.value;
+    this.authService.login(loginData).subscribe({
+      next: (response) => {
+        this.authService.setLoginData(response);
+        this.dialogRef.close(response.user);
+      },
+      error: () => {
+        this.errorMessage = 'Invalid email or password.';
+      }
+    });
   }
 
   onCancel(): void {
-    this.dialogRef.close(); // ✅ Close modal without a result
+    this.dialogRef.close();
   }
 }

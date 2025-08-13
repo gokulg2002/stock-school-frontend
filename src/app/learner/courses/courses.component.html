@@ -1,1 +1,10 @@
-<p>courses works!</p>
+<h2>Available Courses</h2>
+<mat-list>
+  <mat-list-item *ngFor="let course of courses">
+    <h3 matLine>{{ course.title }}</h3>
+    <p matLine>{{ course.description }}</p>
+    <button mat-button color="primary" routerLink="/learner/quiz/{{course.id}}">
+      Take Quiz
+    </button>
+  </mat-list-item>
+</mat-list>

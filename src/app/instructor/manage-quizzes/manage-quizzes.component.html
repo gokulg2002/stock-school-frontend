@@ -1,1 +1,7 @@
-<p>manage-quizzes works!</p>
+<h2>Manage Quizzes</h2>
+<ul>
+  <li *ngFor="let quiz of quizzes">
+    {{ quiz.title }}
+    <!-- Add edit/delete buttons etc. -->
+  </li>
+</ul>

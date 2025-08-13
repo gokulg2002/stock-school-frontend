@@ -1,1 +1,9 @@
-<p>quiz works!</p>
+<h2>{{ quiz?.title }}</h2>
+
+<div *ngIf="quiz">
+  <div *ngFor="let question of quiz.questions; let i = index">
+    <p><strong>Q{{ i + 1 }}:</strong> {{ question.text }}</p>
+    <!-- Quiz questions and options UI here -->
+  </div>
+  <!-- Add submit button and logic -->
+</div>

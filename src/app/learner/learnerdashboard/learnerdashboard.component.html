@@ -1,0 +1,11 @@
+<div class="learner-dashboard">
+  <h1>Welcome, {{ authService.getCurrentUser()?.username }}!</h1>
+  <p>Here’s your learning space — choose where to go next.</p>
+
+  <div class="dashboard-links">
+    <button mat-raised-button color="primary" (click)="goToMyCourses()">My Courses</button>
+    <button mat-raised-button color="accent" (click)="goToExploreCourses()">Explore Courses</button>
+  </div>
+
+  <router-outlet></router-outlet>
+</div>
